@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday, Sayang ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;500&family=EB+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #1a0505;
+    --purple-deep: #2a0808;
+    --purple-mid: #6b1010;
+    --purple-light: #e8a0a0;
+    --rose: #c0392b;
+    --rose-soft: #f5c6c6;
+    --gold: #ffffff;
+    --gold-bright: #fff5f5;
+    --cream: #fff8f8;
+    --glass: rgba(255,255,255,0.05);
+    --glass-border: rgba(255,255,255,0.2);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    font-family: 'EB Garamond', serif;
+    color: var(--cream);
+    overflow-x: hidden;
+  }
+
+  .bg-wrap {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 15% 15%, #5a0a0a 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 85% 80%, #7c1111 0%, transparent 55%),
+      radial-gradient(ellipse 40% 60% at 50% 50%, #2a0505 0%, transparent 70%),
+      var(--bg);
+  }
+  .noise {
+    position: fixed; inset: 0; z-index: 1; opacity: 0.035; pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+  }
+
+  .stars { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+  .star {
+    position: absolute; background: white; border-radius: 50%;
+    will-change: opacity;
+    backface-visibility: hidden;
+    animation: twinkle ease-in-out infinite;
+  }
+  @keyframes twinkle {
+    0%,100%{opacity:.08;}
+    50%{opacity:.9;}
+  }
+
+  .petals { position: fixed; inset: 0; pointer-events: none; z-index: 3; overflow: hidden; }
+  .petal {
+    position: absolute; opacity: 0; border-radius: 50% 0 50% 0;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    animation: petalFall linear infinite;
+  }
+  @keyframes petalFall {
+    0%{transform:translate3d(0,-30px,0) rotate(0deg);opacity:0;}
+    8%{opacity:.75;}
+    92%{opacity:.25;}
+    100%{transform:translate3d(15px,105vh,0) rotate(720deg);opacity:0;}
+  }
+
+  #fireworks { position: fixed; inset: 0; z-index: 4; pointer-events: none; }
+
+  section { position: relative; z-index: 10; width: 100%; padding: 0 20px; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding-top: 60px; padding-bottom: 60px;
+  }
+  .crown { font-size: 2.5rem; display: block; margin-bottom: 12px; opacity: 0; animation: fadeUp 1s ease forwards .2s; }
+  .eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(.55rem,2vw,.7rem); letter-spacing: .5em; color: var(--gold);
+    opacity: 0; animation: fadeUp 1s ease forwards .5s;
+  }
+  .hero-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: clamp(2.4rem,8vw,5.5rem); font-weight: 700; line-height: 1.1;
+    margin: 14px 0 6px;
+    background: linear-gradient(135deg, #ffffff 0%, #f5c6c6 40%, #e8a0a0 70%, #ffffff 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 40px rgba(232,200,122,.3));
+    opacity: 0; animation: fadeUp 1s ease forwards .8s;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif; font-style: italic;
+    font-size: clamp(2rem,6vw,4rem); font-weight: 300; color: var(--rose-soft);
+    opacity: 0; animation: fadeUp 1s ease forwards 1.1s;
+  }
+  .ornament {
+    display: flex; align-items: center; gap: 20px;
+    margin: 28px auto; max-width: 420px;
+    opacity: 0; animation: fadeUp 1s ease forwards 1.4s;
+  }
+  .ornament-line { flex: 1; height: 1px; background: linear-gradient(90deg,transparent,var(--gold) 50%,transparent); }
+  .ornament span { color: var(--gold); font-size: 1.1rem; letter-spacing: 8px; }
+  .hero-cake {
+    font-size: clamp(5rem,14vw,8rem); display: block;
+    filter: drop-shadow(0 0 40px rgba(192,57,43,.6)) drop-shadow(0 0 80px rgba(139,0,0,.3));
+    opacity: 0; animation: fadeUp 1s ease forwards 1.6s, floatAnim 4s ease-in-out infinite 2.5s;
+  }
+  @keyframes floatAnim { 0%,100%{transform:translateY(0) rotate(-2deg);} 50%{transform:translateY(-16px) rotate(2deg);} }
+  .scroll-hint {
+    margin-top: 48px; font-family: 'Cinzel', serif;
+    font-size: .6rem; letter-spacing: .4em; color: var(--purple-light);
+    opacity: 0; animation: fadeUp 1s ease forwards 3s, pulseOpacity 2s ease-in-out infinite 3.5s;
+  }
+  @keyframes pulseOpacity { 0%,100%{opacity:.4;} 50%{opacity:1;} }
+
+  /* ── COUNTDOWN ── */
+  #countdown { padding: 80px 20px; text-align: center; }
+  .section-label { font-family:'Cinzel',serif; font-size:.62rem; letter-spacing:.45em; color:var(--gold); margin-bottom:10px; }
+  .section-title { font-family:'Cormorant Garamond',serif; font-size:clamp(1.6rem,5vw,2.8rem); font-weight:300; font-style:italic; color:var(--cream); margin-bottom:36px; }
+  .date-wrap { margin-bottom:32px; }
+  .date-label { display:block; font-family:'Cinzel',serif; font-size:.58rem; letter-spacing:.35em; color:var(--purple-light); margin-bottom:10px; }
+  .date-input {
+    background:rgba(255,255,255,.05); border:1px solid var(--glass-border); border-radius:14px;
+    padding:12px 24px; color:var(--cream); font-family:'EB Garamond',serif; font-size:1rem;
+    color-scheme:dark; outline:none; cursor:pointer; transition:border-color .3s, box-shadow .3s;
+  }
+  .date-input:focus { border-color:var(--gold); box-shadow:0 0 20px rgba(232,200,122,.15); }
+  .cd-grid { display:flex; justify-content:center; gap:clamp(10px,3vw,20px); flex-wrap:wrap; max-width:600px; margin:0 auto; }
+  .cd-box {
+    background:var(--glass); border:1px solid var(--glass-border); border-radius:20px;
+    padding:clamp(20px,4vw,32px) clamp(16px,4vw,28px); min-width:clamp(75px,16vw,100px);
+    backdrop-filter:blur(16px); position:relative; overflow:hidden;
+    transition:transform .3s, box-shadow .3s;
+  }
+  .cd-box:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(232,200,122,.12); }
+  .cd-box::before { content:''; position:absolute; top:0; left:10%; right:10%; height:1px; background:linear-gradient(90deg,transparent,var(--gold),transparent); }
+  .cd-num { font-family:'Cormorant Garamond',serif; font-size:clamp(2.2rem,7vw,3.8rem); font-weight:300; background:linear-gradient(135deg,#ffffff,#f5c6c6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; line-height:1; display:block; }
+  .cd-unit { font-family:'Cinzel',serif; font-size:.5rem; letter-spacing:.2em; color:var(--purple-light); opacity:.7; display:block; margin-top:8px; }
+  .cd-bday { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.5rem,4vw,2.2rem); background:linear-gradient(135deg,#ffffff,#f5c6c6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+
+  /* ── LETTER ── */
+  #letter { padding:80px 20px; display:flex; justify-content:center; }
+  .letter-card {
+    max-width:680px; width:100%; background:rgba(255,255,255,.03);
+    border:1px solid rgba(232,200,122,.15); border-radius:28px;
+    padding:clamp(36px,6vw,64px); backdrop-filter:blur(20px); position:relative;
+    box-shadow:0 24px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  .letter-card::before {
+    content:''; position:absolute; inset:-1px; border-radius:29px;
+    background:linear-gradient(135deg,rgba(255,255,255,.25),transparent 40%,rgba(192,57,43,.2) 100%);
+    z-index:-1;
+  }
+  .letter-deco-top { font-family:'Cinzel',serif; font-size:.6rem; letter-spacing:.5em; color:var(--gold); text-align:center; margin-bottom:28px; }
+  .big-quote { font-family:'Cormorant Garamond',serif; font-size:8rem; line-height:.5; color:var(--rose); opacity:.2; display:block; margin-bottom:-10px; }
+  .letter-text { font-family:'Cormorant Garamond',serif; font-size:clamp(1.15rem,3.5vw,1.55rem); font-style:italic; line-height:2; color:rgba(253,246,255,.9); }
+  .letter-text p { margin-bottom:20px; }
+  .letter-sig { margin-top:36px; text-align:right; font-family:'Cormorant Garamond',serif; font-style:italic; }
+  .sig-from { font-size:.8rem; color:var(--purple-light); letter-spacing:.1em; display:block; }
+  .sig-name { font-size:clamp(1.5rem,4vw,2.2rem); font-weight:600; background:linear-gradient(135deg,#ffffff,#f5c6c6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; display:block; }
+
+  /* ── GALLERY ── */
+  #gallery { padding:80px 20px; text-align:center; }
+  .gallery-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(clamp(140px,28vw,200px),1fr)); gap:clamp(10px,2vw,18px); max-width:720px; margin:36px auto 0; }
+  .gallery-item {
+    aspect-ratio:1; border-radius:18px; border:1px solid rgba(232,200,122,.2);
+    overflow:hidden; position:relative; cursor:pointer;
+    transition:transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .4s;
+    background:rgba(255,255,255,.03); backdrop-filter:blur(8px);
+  }
+  .gallery-item:hover { transform:scale(1.05) rotate(1deg); box-shadow:0 16px 50px rgba(192,57,43,.3); }
+  .gallery-item:nth-child(even):hover { transform:scale(1.05) rotate(-1deg); }
+  .gallery-inner { width:100%; height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:16px; }
+  .gallery-icon { font-size:clamp(2rem,6vw,3.2rem); }
+  .gallery-ph { font-family:'Cinzel',serif; font-size:clamp(.45rem,1.5vw,.55rem); letter-spacing:.2em; color:var(--purple-light); opacity:.6; text-align:center; }
+  .gallery-item label { position:absolute; inset:0; cursor:pointer; opacity:0; }
+  .gallery-item input[type="file"] { display:none; }
+  .lightbox { display:none; position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.9); align-items:center; justify-content:center; backdrop-filter:blur(8px); }
+  .lightbox.active { display:flex; }
+  .lightbox img { max-width:90vw; max-height:90vh; border-radius:16px; box-shadow:0 0 80px rgba(232,200,122,.2); }
+  .lb-close { position:absolute; top:20px; right:24px; font-size:2rem; color:var(--cream); cursor:pointer; opacity:.7; transition:opacity .2s; background:none; border:none; }
+  .lb-close:hover { opacity:1; }
+
+  /* ── WISHES ── */
+  #wishes { padding:60px 20px 80px; text-align:center; }
+  .wishes-grid { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:700px; margin:28px auto 0; }
+  .wish-pill {
+    display:inline-flex; align-items:center; gap:8px; padding:12px 22px;
+    background:rgba(192,57,43,.1); border:1px solid rgba(192,57,43,.3); border-radius:100px;
+    font-family:'Cormorant Garamond',serif; font-size:clamp(.95rem,2.5vw,1.15rem); color:var(--rose-soft);
+    transition:transform .3s, background .3s, box-shadow .3s; cursor:default;
+  }
+  .wish-pill:hover { transform:translateY(-3px); background:rgba(192,57,43,.2); box-shadow:0 8px 24px rgba(192,57,43,.2); }
+
+  /* ── FOOTER ── */
+  #footer { padding:60px 20px 80px; text-align:center; }
+  .footer-divider { display:flex; align-items:center; gap:20px; max-width:400px; margin:0 auto 40px; }
+  .footer-divider::before,.footer-divider::after { content:''; flex:1; height:1px; background:linear-gradient(90deg,transparent,var(--gold) 50%,transparent); }
+  .footer-divider span { color:var(--gold); letter-spacing:12px; font-size:1rem; }
+  .heart-anim { font-size:3.5rem; display:block; margin-bottom:16px; animation:heartbeat 1.8s ease-in-out infinite; filter:drop-shadow(0 0 20px rgba(192,57,43,.7)); }
+  @keyframes heartbeat { 0%,100%{transform:scale(1);} 15%{transform:scale(1.25);} 30%{transform:scale(1);} 45%{transform:scale(1.15);} }
+  .footer-closing { font-family:'Cormorant Garamond',serif; font-style:italic; font-size:clamp(1.1rem,3.5vw,1.6rem); color:var(--purple-light); line-height:1.7; }
+  .footer-year { margin-top:40px; font-family:'Cinzel',serif; font-size:.55rem; letter-spacing:.4em; color:rgba(255,255,255,.15); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+  .reveal { opacity:0; transform:translateY(32px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.visible { opacity:1; transform:translateY(0); }
+
+  /* ── MOBILE FIXES ── */
+  @media (max-width: 480px) {
+    /* Reduce animation load to prevent glitch */
+    .star { animation-duration: 4s !important; }
+    .petal { animation-duration: 10s !important; }
+    .bg-wrap { will-change: auto; }
+    section { padding: 0 16px; }
+
+    /* Hero */
+    #hero { padding-top: 50px; padding-bottom: 50px; }
+    .eyebrow { font-size: .5rem; letter-spacing: .25em; }
+    .ornament { gap: 12px; margin: 20px auto; }
+    .ornament span { font-size: .9rem; letter-spacing: 4px; }
+    .scroll-hint { margin-top: 32px; font-size: .5rem; letter-spacing: .25em; }
+
+    /* Countdown */
+    #countdown { padding: 56px 16px; }
+    .cd-grid { gap: 8px; }
+    .cd-box { min-width: 68px; padding: 14px 10px; border-radius: 14px; }
+    .date-input { font-size: .9rem; padding: 10px 16px; width: 100%; max-width: 280px; }
+
+    /* Letter */
+    #letter { padding: 56px 16px; }
+    .big-quote { font-size: 4.5rem; }
+    .letter-text { line-height: 1.8; }
+
+    /* Gallery */
+    #gallery { padding: 56px 16px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .gallery-ph { font-size: .5rem; letter-spacing: .1em; }
+
+    /* Wishes */
+    #wishes { padding: 48px 16px 60px; }
+    .wish-pill { padding: 10px 16px; font-size: .9rem; }
+
+    /* Footer */
+    #footer { padding: 48px 16px 64px; }
+    .footer-year { font-size: .45rem; letter-spacing: .2em; }
+
+    /* Lightbox close button — bigger tap area */
+    .lb-close { font-size: 1.6rem; top: 16px; right: 16px; padding: 8px 12px; background: rgba(0,0,0,.4); border-radius: 50%; }
+
+    /* Section headings */
+    .section-label { letter-spacing: .25em; }
+  }
+
+  @media (max-width: 360px) {
+    .hero-title { font-size: 2rem; }
+    .cd-box { min-width: 58px; padding: 12px 8px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+<div class="bg-wrap"></div>
+<div class="noise"></div>
+<div class="stars" id="stars"></div>
+<div class="petals" id="petals"></div>
+<canvas id="fireworks"></canvas>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lb-close">✕</button>
+  <img id="lb-img" src="" alt="">
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <span class="crown">👑</span>
+  <p class="eyebrow">✦ &nbsp; Sebuah Perayaan Istimewa &nbsp; ✦</p>
+  <h1 class="hero-title">Happy Birthday</h1>
+  <p class="hero-name">Sayang 🌹</p>
+  <div class="ornament">
+    <div class="ornament-line"></div>
+    <span>❤ ❤ ❤</span>
+    <div class="ornament-line"></div>
+  </div>
+  <span class="hero-cake">🎂</span>
+  <p class="scroll-hint">✦ &nbsp; SCROLL KE BAWAH &nbsp; ✦</p>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <p class="section-label reveal">✦ Menghitung Hari Spesialmu ✦</p>
+  <h2 class="section-title reveal">Berapa Lama Lagi?</h2>
+  <div class="date-wrap reveal">
+    <span class="date-label">✦ PILIH TANGGAL ULANG TAHUN ✦</span>
+    <input type="date" class="date-input" id="birthdayDate">
+  </div>
+  <div class="cd-grid" id="cd-grid">
+    <div class="cd-box reveal"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">Hari</span></div>
+    <div class="cd-box reveal"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">Jam</span></div>
+    <div class="cd-box reveal"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">Menit</span></div>
+    <div class="cd-box reveal"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">Detik</span></div>
+  </div>
+</section>
+
+<!-- SURAT CINTA -->
+<section id="letter">
+  <div class="letter-card reveal">
+    <p class="letter-deco-top">✦ &nbsp; S U R A T &nbsp; C I N T A &nbsp; ✦</p>
+    <span class="big-quote">"</span>
+    <div class="letter-text">
+      <p>Sayang yang paling aku cintai,</p>
+      <p>Di hari yang luar biasa indah ini — hari di mana dunia pertama kali mengenal kehadiranmu — aku ingin kamu tahu betapa berharganya dirimu bagiku. Kamu bukan hanya seseorang yang aku sayangi, kamu adalah alasan tersenyumku di pagi hari, adalah cahaya yang membuat hariku selalu terasa bermakna.</p>
+      <p>Setiap tawa kecilmu adalah melodi terbaik yang pernah aku dengar. Setiap momen bersamamu adalah kenangan yang ingin selalu aku simpan. Kamu sempurna — dengan segala keunikan, kebaikan, dan kehangatan yang kamu miliki.</p>
+      <p>Di hari ulang tahunmu ini, aku berharap semesta mendengar doaku: semoga kamu selalu sehat, selalu bahagia, selalu dikelilingi cinta — termasuk cintaku yang tak pernah berkurang sedikit pun.</p>
+      <p>Selamat ulang tahun, Sayang. ❤️ Aku mencintaimu.</p>
+    </div>
+    <div class="letter-sig">
+      <span class="sig-from">Dengan sepenuh hati, dari</span>
+      <span class="sig-name">Aku ❤️</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALERI -->
+<section id="gallery">
+  <p class="section-label reveal">✦ Kenangan Kita ✦</p>
+  <h2 class="section-title reveal">Momen Indah Bersama</h2>
+  <p class="reveal" style="font-style:italic;color:var(--purple-light);font-size:.9rem;opacity:.75;">Klik setiap kotak untuk menambahkan foto 📸</p>
+  <div class="gallery-grid" id="gallery-grid"></div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+  <p class="section-label reveal">✦ Doa & Harapan ✦</p>
+  <h2 class="section-title reveal">Untukmu, Sayang</h2>
+  <div class="wishes-grid reveal">
+    <span class="wish-pill">🌙 Selalu bahagia</span>
+    <span class="wish-pill">✨ Semua impian terwujud</span>
+    <span class="wish-pill">🌸 Dicintai sepenuh hati</span>
+    <span class="wish-pill">💫 Sehat jiwa & raga</span>
+    <span class="wish-pill">🎀 Diberkahi tiada henti</span>
+    <span class="wish-pill">🌺 Karier & cita-cita sukses</span>
+    <span class="wish-pill">💎 Selalu bersinar</span>
+    <span class="wish-pill">🦋 Tumbuh & berkembang</span>
+    <span class="wish-pill">🌟 Dikelilingi orang baik</span>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<section id="footer">
+  <div class="footer-divider"><span>❤️</span></div>
+  <span class="heart-anim">❤️</span>
+  <p class="footer-closing reveal">
+    Semoga tahun ini menjadi yang terbaik untukmu.<br>
+    Kamu layak mendapatkan semua kebahagiaan di dunia ini.
+  </p>
+  <p class="footer-year">✦ &nbsp; SELAMAT ULANG TAHUN, SAYANG &nbsp; ✦ &nbsp; DENGAN CINTA TULUS &nbsp; ✦</p>
+</section>
+
+<script>
+// Stars
+(()=>{
+  const el=document.getElementById('stars');
+  const isMobile = window.innerWidth < 768;
+  const count = isMobile ? 60 : 150;
+  for(let i=0;i<count;i++){
+    const s=document.createElement('div');s.className='star';
+    const sz=Math.random()*2+.5;
+    Object.assign(s.style,{
+      width:sz+'px',height:sz+'px',
+      top:Math.random()*100+'%',left:Math.random()*100+'%',
+      animationDuration:(Math.random()*4+3)+'s',
+      animationDelay:(Math.random()*6)+'s'
+    });
+    el.appendChild(s);
+  }
+})();
+
+// Petals
+(()=>{
+  const el=document.getElementById('petals');
+  const isMobile = window.innerWidth < 768;
+  const count = isMobile ? 12 : 35;
+  const colors=['#c0392b','#e8a0a0','#ffffff','#f5c6c6','#8b0000'];
+  for(let i=0;i<count;i++){
+    const p=document.createElement('div');p.className='petal';
+    const c=colors[Math.floor(Math.random()*colors.length)];
+    const sz=Math.random()*8+6;
+    Object.assign(p.style,{
+      left:Math.random()*100+'%',
+      background:c,
+      width:sz+'px',height:(sz*1.4)+'px',
+      animationDuration:(Math.random()*10+8)+'s',
+      animationDelay:(Math.random()*12)+'s'
+    });
+    el.appendChild(p);
+  }
+})();
+
+// Scroll reveal
+(()=>{
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+// Fireworks
+const fwCv=document.getElementById('fireworks');
+const fwCtx=fwCv.getContext('2d');
+function resizeFW(){fwCv.width=window.innerWidth;fwCv.height=window.innerHeight;}
+resizeFW();window.addEventListener('resize',resizeFW);
+const FW_COLS=['#c0392b','#e8a0a0','#ffffff','#f5c6c6','#fff','#8b0000','#f9d0d0'];
+let particles=[];
+class Particle{
+  constructor(x,y,vx,vy,color,life,size){Object.assign(this,{x,y,vx,vy,color,life,maxLife:life,size:size||2});}
+  update(){this.x+=this.vx;this.y+=this.vy;this.vy+=.045;this.vx*=.98;this.life--;}
+  draw(ctx){const a=this.life/this.maxLife;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=this.color;ctx.shadowBlur=8;ctx.shadowColor=this.color;ctx.beginPath();ctx.arc(this.x,this.y,this.size,0,Math.PI*2);ctx.fill();ctx.restore();}
+}
+function launchFW(){
+  const x=Math.random()*fwCv.width;const y=Math.random()*fwCv.height*.5+50;
+  const color=FW_COLS[Math.floor(Math.random()*FW_COLS.length)];
+  const count=Math.floor(Math.random()*40+60);
+  for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2;const sp=Math.random()*4+1;particles.push(new Particle(x,y,Math.cos(a)*sp,Math.sin(a)*sp,color,Math.floor(Math.random()*40+40),Math.random()*1.5+.5));}
+}
+let fwInt;
+function startFW(){fwInt=setInterval(launchFW,550);setTimeout(()=>clearInterval(fwInt),7000);}
+function animFW(){requestAnimationFrame(animFW);fwCtx.clearRect(0,0,fwCv.width,fwCv.height);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.update();p.draw(fwCtx);});}
+animFW();setTimeout(startFW,1000);
+
+// Countdown
+const dateInput=document.getElementById('birthdayDate');
+let cdInt;
+function renderBoxes(){
+  document.getElementById('cd-grid').innerHTML=`
+    <div class="cd-box"><span class="cd-num" id="cd-d">--</span><span class="cd-unit">Hari</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-h">--</span><span class="cd-unit">Jam</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-m">--</span><span class="cd-unit">Menit</span></div>
+    <div class="cd-box"><span class="cd-num" id="cd-s">--</span><span class="cd-unit">Detik</span></div>
+  `;
+}
+function updateCD(){
+  const val=dateInput.value;if(!val)return;
+  const now=new Date();let target=new Date(val+'T00:00:00');
+  if(target<=now)target.setFullYear(target.getFullYear()+1);
+  const diff=target-now;
+  if(diff<=0){document.getElementById('cd-grid').innerHTML='<p class="cd-bday">🎉 Selamat Ulang Tahun! 🎉</p>';startFW();return;}
+  const pad=n=>String(n).padStart(2,'0');
+  const dEl=document.getElementById('cd-d');
+  if(dEl){dEl.textContent=pad(Math.floor(diff/864e5));document.getElementById('cd-h').textContent=pad(Math.floor((diff%864e5)/36e5));document.getElementById('cd-m').textContent=pad(Math.floor((diff%36e5)/6e4));document.getElementById('cd-s').textContent=pad(Math.floor((diff%6e4)/1e3));}
+}
+dateInput.addEventListener('change',()=>{renderBoxes();clearInterval(cdInt);updateCD();cdInt=setInterval(updateCD,1000);});
+
+// Gallery
+(()=>{
+  const grid=document.getElementById('gallery-grid');
+
+  // ================================================
+  // GANTI FOTO DI SINI!
+  // Isi src dengan nama file foto kamu (taruh di folder yang sama dengan index.html)
+  // Contoh: src: 'foto1.jpg'  atau  src: 'gambar/foto1.png'
+  // Kalau belum ada foto, biarkan src: '' (kosong)
+  // ================================================
+  const photos = [
+    { src: '5.jpeg', caption: 'Momen Favorit',   emoji: '🌹' },
+    { src: '3.jpeg', caption: 'Kenangan Indah',  emoji: '❤️' },
+    { src: '2.jpeg', caption: 'Bersama Kamu',    emoji: '✨' },
+    { src: '6.jpeg', caption: 'Saat Bahagia',    emoji: '🎂' },
+    { src: '4.jpeg', caption: 'Hari Istimewa',   emoji: '🌸' },
+    { src: '1.jpeg', caption: 'Cerita Kita',     emoji: '💫' },
+  ];
+  // ================================================
+
+  const lb=document.getElementById('lightbox');
+  const lbImg=document.getElementById('lb-img');
+  document.getElementById('lb-close').onclick=()=>lb.classList.remove('active');
+  lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('active');});
+
+  photos.forEach((photo, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+
+    if(photo.src) {
+      // Ada foto → tampilkan gambar
+      item.innerHTML = `<img src="${photo.src}" alt="${photo.caption}" style="width:100%;height:100%;object-fit:cover;">`;
+      item.addEventListener('click', () => {
+        lbImg.src = photo.src;
+        lb.classList.add('active');
+      });
+    } else {
+      // Belum ada foto → tampilkan placeholder
+      item.innerHTML = `
+        <div class="gallery-inner">
+          <span class="gallery-icon">${photo.emoji}</span>
+          <span class="gallery-ph">${photo.caption.toUpperCase()}</span>
+        </div>`;
+    }
+    grid.appendChild(item);
+  });
+})();
+</script>
+</body>
+</html>
